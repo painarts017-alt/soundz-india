@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b0b10">
+  <title>Soundz India — Free & Legal Music</title>
+  <meta name="description" content="Listen to and download music that is legally available for free.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span>♪</span> Soundz <b>India</b></a>
+    <nav>
+      <a href="#discover">Discover</a>
+      <a href="#library">Library</a>
+      <button id="themeBtn" class="icon-btn" aria-label="Toggle theme">☾</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <p class="eyebrow">FREE • LEGAL • FAST</p>
+        <h1>Music without the hassle.</h1>
+        <p class="hero-copy">Listen to music that artists have made available for free, then download it when the license permits.</p>
+        <div class="hero-actions">
+          <a class="primary" href="#discover">Explore music</a>
+          <button class="secondary" id="uploadBtn">Add local MP3</button>
+          <input id="fileInput" type="file" accept="audio/mpeg,audio/mp3,audio/wav,audio/ogg" multiple hidden>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="pulse"></div>
+        <span>NOW PLAYING</span>
+        <strong id="heroTrack">Nothing playing</strong>
+        <small id="heroArtist">Choose a track below</small>
+      </div>
+    </section>
+
+    <section id="discover" class="section">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">DISCOVER</p>
+          <h2>Free music library</h2>
+        </div>
+        <label class="search">
+          <span>⌕</span><input id="search" placeholder="Search songs, artists or genres">
+        </label>
+      </div>
+      <div class="chips" id="chips">
+        <button class="chip active" data-genre="All">All</button>
+        <button class="chip" data-genre="Lo-fi">Lo-fi</button>
+        <button class="chip" data-genre="Ambient">Ambient</button>
+        <button class="chip" data-genre="Electronic">Electronic</button>
+        <button class="chip" data-genre="Cinematic">Cinematic</button>
+      </div>
+      <div id="tracks" class="track-grid"></div>
+      <div id="empty" class="empty hidden">No tracks match your search.</div>
+    </section>
+
+    <section id="library" class="section library">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">YOUR DEVICE</p>
+          <h2>Local library</h2>
+        </div>
+        <button class="secondary" id="clearLocal">Clear local tracks</button>
+      </div>
+      <p class="muted">Local files stay in your browser. They are not uploaded anywhere.</p>
+      <div id="localTracks" class="track-grid"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div><strong>Soundz India</strong><span>Built for music that is free to share.</span></div>
+    <span>Only download music when the copyright/license allows it.</span>
+  </footer>
+
+  <div class="player" id="player">
+    <div class="player-meta">
+      <div class="cover mini" id="playerCover">♪</div>
+      <div><strong id="playerTitle">Nothing playing</strong><small id="playerArtist">—</small></div>
+    </div>
+    <div class="controls">
+      <button id="backBtn">↶</button>
+      <button class="play" id="playBtn">▶</button>
+      <button id="nextBtn">↷</button>
+    </div>
+    <div class="progress-wrap">
+      <span id="current">0:00</span>
+      <input id="progress" type="range" min="0" max="100" value="0">
+      <span id="duration">0:00</span>
+    </div>
+    <div class="volume"><span>🔊</span><input id="volume" type="range" min="0" max="1" step=".01" value=".8"></div>
+  </div>
+
+  <audio id="audio" preload="metadata"></audio>
+  <script src="app.js"></script>
+</body>
+</html>
